@@ -2,8 +2,6 @@
 
 A responsive web client for the BidAuc auction platform. This repository contains the frontend application that lets users browse auctions, place bids, watch items, and manage their account.
 
-> NOTE: This README is intentionally framework-agnostic. If your project uses a specific framework or toolchain (Create React App, Vite, Next.js, etc.), replace the generic commands below with the exact commands from your package.json.
-
 ## Table of contents
 - [Features](#features)
 - [Tech stack](#tech-stack)
@@ -28,12 +26,10 @@ A responsive web client for the BidAuc auction platform. This repository contain
 - Responsive, mobile-first UI
 
 ## Tech stack
-- React (or other modern frontend framework)
-- TypeScript (recommended)
-- CSS (plain CSS, SASS, or utility-first frameworks such as Tailwind CSS)
-- Optional: WebSocket or SSE for real-time updates
-- Optional: state management (React Query, Redux, Zustand)
-
+- React.js
+- Tailwind CSS
+- Yarn (preferred) and npm (supported)
+- Optional: TypeScript, React Router, React Query / SWR, Zustand or Redux for state management
 If you want this README to reflect the actual stack (Vite, CRA, Next.js, Tailwind, etc.), tell me which tools the repo uses and I'll update the file accordingly.
 
 ## Prerequisites
@@ -162,16 +158,10 @@ Thanks for wanting to contribute! A suggested CONTRIBUTING.md flow:
 Be sure to add unit tests for new functionality and update documentation when appropriate.
 
 ## License
-This project is available under the MIT License. Replace or update this section if you use a different license.
+This project is available under the MIT License.
 
 ## Contact
 For questions, reach out to the maintainers: https://github.com/harshalw19
 
 ---
 
-If you'd like, I can:
-- Detect the actual framework and scripts from the repository and update the README accordingly.
-- Add badges (build, coverage, license) and a demo GIF/preview.
-- Create a `CONTRIBUTING.md` or `CODE_OF_CONDUCT.md` file.
-
-Tell me which of the above you'd like me to do next and I'll update the repo.
