@@ -1,18 +1,22 @@
-import React, { useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Briefcase, Wrench } from 'lucide-react';
-import api from '../api';
 import { useAuth } from '../context/AuthContext';
 import { toast } from '../utils/toast';
 
 const RoleSelection = () => {
-  const [name, setName] = useState('');
+  const { firebaseUser, user, identity, needsRegistration, loading: authLoading, completeRegistration } = useAuth();
+  const [name, setName] = useState(identity?.name || '');
   const [role, setRole] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
-  const location = useLocation();
-  const { login } = useAuth();
-  const phone = location.state?.phone;
+
+  // Only reachable by a Firebase-signed-in person without a BidAuc profile
+  useEffect(() => {
+    if (authLoading) return;
+    if (!firebaseUser) navigate('/login', { replace: true });
+    else if (user || !needsRegistration) navigate('/', { replace: true });
+  }, [authLoading, firebaseUser, user, needsRegistration, navigate]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -24,8 +28,8 @@ const RoleSelection = () => {
 
     setLoading(true);
     try {
-      const response = await api.post('/api/auth/register', { phone, name, role });
-      login(response.data.user);
+      // Phone/email are NOT sent: auth-service reads them from the verified token
+      await completeRegistration({ name: name.trim(), role });
       toast.success('Registration successful!');
       navigate('/');
     } catch (error) {
