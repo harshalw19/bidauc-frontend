@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { AuthProvider, useAuth } from './context/AuthContext';
 
 // Pages
-import PhoneLogin from './pages/PhoneLogin';
+import Login from './pages/Login';
 import RoleSelection from './pages/RoleSelection';
 import Home from './pages/Home';
 import Categories from './pages/Categories';
@@ -27,7 +27,7 @@ const ProtectedRoute = ({ children }) => {
   }
 
   if (!user) {
-    return <Navigate to="localhost:3000/" replace />;
+    return <Navigate to="/login" replace />;
   }
 
   return children;
@@ -40,7 +40,7 @@ function App() {
         <div className="App min-h-screen flex flex-col">
           <main className="flex-grow">
             <Routes>
-              <Route path="/login" element={<PhoneLogin />} />
+              <Route path="/login" element={<Login />} />
               <Route path="/role-selection" element={<RoleSelection />} />
               <Route path="/" element={<Home />} />
               <Route path="/categories" element={<Categories />} />
